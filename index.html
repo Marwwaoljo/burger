@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <meta name="description" content="Burger House — برجر سماس فاخر">
+  <title>Burger House | Smash Burger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-smoke"></div>
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">🍔</span>
+      <span><b>BURGER</b><em>HOUSE</em></span>
+    </a>
+    <nav>
+      <a class="active" href="#home">الرئيسية</a>
+      <a href="#menu">المنيو</a>
+      <a href="#offers">العروض</a>
+      <a href="#branches">فروعنا</a>
+      <a href="#track">تتبع الطلب</a>
+      <a href="#about">من نحن</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <div class="header-actions">
+      <button aria-label="بحث">⌕</button>
+      <button aria-label="الحساب">♙</button>
+      <button class="cart-btn" aria-label="السلة">🛒<span id="cartBadge">2</span></button>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">THE ULTIMATE</div>
+        <h1>SMASH<br>BURGER</h1>
+        <p>برجر لحم بقري طازج، مشوي على اللهب،<br>مع مكونات طبيعية وصوصات مميزة.</p>
+        <div class="hero-buttons">
+          <button class="primary" onclick="scrollToMenu()">اطلب الآن</button>
+          <button class="video" onclick="showToast('تشغيل فيديو البرجر')"><span>▶</span> شاهد الفيديو</button>
+        </div>
+        <div class="stats">
+          <div><strong>20+</strong><span>إضافة شهية</span></div>
+          <div><strong>🔥</strong><span>مشوي على اللهب</span></div>
+          <div><strong>100%</strong><span>لحم طازج</span></div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="fire"></div>
+        <div class="hero-burger-wrap">
+          <img src="assets/hero-burger.png" alt="Smash Burger">
+        <!-- Smoke between burger layers -->
+    <div class="burger-smoke smoke-1"></div>
+    <div class="burger-smoke smoke-2"></div>
+    <div class="burger-smoke smoke-3"></div>
+    <div class="burger-smoke smoke-4"></div>
+    <div class="burger-smoke smoke-5"></div></div>
+        <div class="ingredient-lines">
+          <div style="top:8%"><i></i><b>خبز طازج</b><small>يومياً من الفرن</small></div>
+          <div style="top:18%"><i></i><b>مخلل</b><small>مخلل ومقرمش</small></div>
+          <div style="top:29%"><i></i><b>بصل أحمر</b><small>شرائح طازجة</small></div>
+          <div style="top:40%"><i></i><b>طماطم</b><small>طازجة يومياً</small></div>
+          <div style="top:51%"><i></i><b>جبنة شيدر</b><small>ذائبة ولذيذة</small></div>
+          <div style="top:62%"><i></i><b>لحم بقري</b><small>مشوي على اللهب</small></div>
+          <div style="top:73%"><i></i><b>خس طازج</b><small>طازج ومغسول</small></div>
+          <div style="top:84%"><i></i><b>صلصة خاصة</b><small>سر النكهة</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="menu-strip">
+      <div class="section-title"><span></span><h2>منيو الطلب</h2><span></span></div>
+      <div class="product-carousel">
+        <button class="round prev" onclick="slide(-1)">‹</button>
+        <div class="products" id="products">
+          <article class="product" data-name="كلاسيك برجر" data-price="25" onclick="selectProduct(this)">
+            <img data-img="assets/card-1.png" src="assets/card-1.png" alt="">
+            <div><h3>كلاسيك برجر</h3><p>25 ريال</p></div>
+          </article>
+          <article class="product" data-name="تشيز برجر" data-price="28" data-img="assets/card-2.png" onclick="selectProduct(this)">
+            <img  src="assets/card-2.png" alt="">
+            <div><h3>تشيز برجر</h3><p>28 ريال</p></div>
+          </article>
+          <article class="product selected" data-name="سماش برجر" data-price="32" data-img="assets/card-3.png" onclick="selectProduct(this)">
+            <span class="badge">الأكثر طلباً</span>
+            <img  src="assets/card-3.png" alt="">
+            <div><h3>سماش برجر</h3><p>32 ريال</p></div>
+          </article>
+          <article class="product" data-name="دبل برجر" data-price="36" data-img="assets/card-4.png" onclick="selectProduct(this)">
+            <img  src="assets/card-4.png" alt="">
+            <div><h3>دبل برجر</h3><p>36 ريال</p></div>
+          </article>
+          <article class="product" data-name="بيف برجر" data-price="30" data-img="assets/card-5.png" onclick="selectProduct(this)">
+            <img  src="assets/card-5.png" alt="">
+            <div><h3>بيف برجر</h3><p>30 ريال</p></div>
+          </article>
+        </div>
+        <button class="round next" onclick="slide(1)">›</button>
+      </div>
+    </section>
+
+    <section class="builder" id="builder">
+      <div class="builder-info">
+        <div class="title-row"><h2 id="selectedName">سماش برجر</h2><span class="mini-badge">الأكثر طلباً</span></div>
+        <p>قطعتين لحم بقري مشوي على اللهب مع جبنة شيدر، مخلل، بصل، خس، طماطم وصوص البرجر الخاص.</p>
+        <div class="price-row"><strong id="selectedPrice">32 ريال</strong><span>650 سعرة حرارية 🔥</span></div>
+        <div class="addons-title">الإضافات</div>
+        <div class="addons">
+          <button class="addon" data-price="3" onclick="toggleAddon(this)"><img src="assets/addon-cheese.png"><b>جبنة إضافية</b><small>+ 3 ريال</small><i>+</i></button>
+          <button class="addon" data-price="5" onclick="toggleAddon(this)"><img src="assets/addon-bacon.png"><b>شرائح بيكون</b><small>+ 5 ريال</small><i>+</i></button>
+          <button class="addon" data-price="4" onclick="toggleAddon(this)"><img src="assets/addon-mushroom.png"><b>فطر مشوي</b><small>+ 4 ريال</small><i>+</i></button>
+          <button class="addon" data-price="3" onclick="toggleAddon(this)"><img src="assets/addon-onion.png"><b>بصل مقلي</b><small>+ 3 ريال</small><i>+</i></button>
+          <button class="addon" data-price="2" onclick="toggleAddon(this)"><b>هالبينو</b><small>+ 2 ريال</small><i>+</i></button>
+          <button class="addon" data-price="4" onclick="toggleAddon(this)"><b>أفوكادو</b><small>+ 4 ريال</small><i>+</i></button>
+          <button class="addon" data-price="2" onclick="toggleAddon(this)"><b>بيض</b><small>+ 2 ريال</small><i>+</i></button>
+          <button class="addon" data-price="2" onclick="toggleAddon(this)"><b>صوص خاص</b><small>+ 2 ريال</small><i>+</i></button>
+        </div>
+        <div class="buy-row">
+          <div class="qty"><button onclick="changeQty(-1)">−</button><b id="qty">1</b><button onclick="changeQty(1)">+</button></div>
+          <button class="add-cart" onclick="addToCart()">أضف إلى السلة</button>
+          <strong class="total" id="total">32 ريال</strong>
+        </div>
+      </div>
+      <div class="builder-preview">
+        <div class="ingredient-pills">
+          <span>🍄</span><span class="active">🧀</span><span>🥓</span><span>🌶️</span><span>🥜</span>
+        </div>
+        <div class="gold-rays"></div>
+        <img id="selectedImg" src="assets/Grilled_chicken_burger_with_cheese_202608110645-removebg-preview.png" alt="سماش برجر" class="detail-burger">
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><b>◉</b><span><strong>توصيل سريع</strong><small>أقل من 30 دقيقة</small></span></div>
+      <div><b>🍔</b><span><strong>مكونات طازجة</strong><small>جودة عالية يومياً</small></span></div>
+      <div><b>♢</b><span><strong>دفع آمن</strong><small>100% آمن ومضمون</small></span></div>
+      <div><b>♧</b><span><strong>دعم 24/7</strong><small>نحن هنا لمساعدتك</small></span></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

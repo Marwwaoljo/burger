@@ -1,0 +1,385 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#070809;color:#f5f2eb;font-family:Cairo,Arial,sans-serif;overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;cursor:pointer}a{text-decoration:none;color:inherit}
+.site-header{height:94px;display:flex;align-items:center;justify-content:space-between;padding:0 4.2%;position:relative;z-index:10;background:linear-gradient(180deg,rgba(4,5,6,.88),rgba(4,5,6,.15))}
+.brand{display:flex;align-items:center;gap:10px;direction:ltr}
+.brand-mark{font-size:34px;filter:sepia(1) saturate(4)}
+.brand span:last-child{display:flex;flex-direction:column;line-height:.85;font-family:Arial,sans-serif;font-size:20px;letter-spacing:.3px}
+.brand em{font-style:normal;color:#bd8e2d}.site-header nav{display:flex;gap:34px;font-size:13px;color:#ddd}
+.site-header nav a{transition:.25s}.site-header nav a:hover,.site-header nav .active{color:#c99b3b}.header-actions{display:flex;gap:18px;direction:ltr
+}
+.header-actions button{background:none;font-size:25px;position:relative;color:#eee}.cart-btn span{position:absolute;top:-4px;right:-7px;width:15px;height:15px;border-radius:50%;background:#c28f2d;color:#111;font:700 9px Arial;display:grid;place-items:center}
+.hero{min-height:610px;display:grid;grid-template-columns:43% 57%;padding:0 5%;position:relative;margin-top:-10px}.hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#272727,transparent)}
+.hero-copy{padding-top:72px;direction:ltr;position:relative;z-index:3}.eyebrow{color:#d49e36;font:600 20px Oswald,Arial;letter-spacing:1px;margin-bottom:5px}.hero h1{font:900 clamp(70px,7vw,112px)/.83 Oswald,Impact,sans-serif;margin:0;color:#ddd;letter-spacing:1px;text-shadow:0 3px 10px #000}.hero-copy p{direction:rtl;text-align:left;color:#aaa;line-height:1.9;font-size:14px;margin:23px 0}.hero-buttons{display:flex;align-items:center;gap:28px}.primary{background:linear-gradient(180deg,#d6a443,#ad7d29);color:#18130a;border-radius:6px;padding:13px 43px;font-weight:800;box-shadow:0 8px 30px #000}.video{background:none;display:flex;gap:9px;align-items:center;font-size:13px}
+.video span{width:27px;height:27px;border:1px solid #c49334;color:#d09a36;border-radius:50%;display:grid;place-items:center;font-size:11px}.stats{display:flex;gap:25px;margin-top:35px;direction:rtl}.stats div{min-width:115px;border-left:1px solid #aaa;padding-left:24px;display:flex;flex-direction:column}.stats div:last-child{border-left:0}.stats strong{color:#d2a142;font-size:19px}.stats span{font-size:12px;color:#eee}
+.hero-art{position:relative;min-height:700px}
+.hero-burger-wrap{position:absolute;right:15%;top:8px;width:53%;z-index:2;filter:drop-shadow(0 18px 22px rgba(0,0,0,.8));animation:float 4s ease-in-out infinite}.hero-burger-wrap img{width:100%;display:block;mix-blend-mode:screen}.fire{position:absolute;right:25%;bottom:50px;width:55%;height:180px;background:radial-gradient(ellipse,#c75b0b55,transparent 68%);filter:blur(18px);animation:flicker 1.8s infinite}
+.ingredient-lines{position:absolute;right:0;top:90px;width:35%;height:500px;z-index:4}
+.ingredient-lines div{position:absolute;width:100%;padding-right:35px;text-align:right;font-size:11px;color:#eee}
+.ingredient-lines div:before{content:"";position:absolute;right:120px;top:9px;width:75px;border-top:1px solid #ddd;transform:translateX(-3px)}
+.ingredient-lines div:after{content:"";position:absolute;right:74px;top:6px;width:6px;height:6px;border-top:1px solid #ddd;border-right:1px solid #ddd;transform:rotate(45deg)}.ingredient-lines b{display:block;color:#ddd;font-size:12px}.ingredient-lines small{color:#aaa}.menu-strip{padding:20px 5% 30px}.section-title{display:flex;align-items:center;justify-content:center;gap:32px;margin:0 0 20px}.section-title span{width:130px;height:1px;background:linear-gradient(90deg,transparent,#333)}.section-title h2{font-size:20px;margin:0;position:relative}.section-title h2:after{content:"◆";position:absolute;font-size:8px;color:#c99737;bottom:-18px;left:48%}.product-carousel{display:flex;align-items:center;gap:14px;max-width:900px;margin:auto}.products{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;flex:1}
+.product{height:205px;border:1px solid #303236;border-radius:9px;overflow:hidden;background:linear-gradient(180deg,#111315,#0c0d0e);position:relative;transition:.3s}.product:hover,.product.selected{border-color:#c59635;transform:translateY(-4px)}.product img{width:100%;height:145px;object-fit:cover;display:block}.product>div{text-align:center;border-top:1px solid #292a2c;padding:8px}.product h3{font-size:14px;margin:0;font-weight:600}.product p{font-size:12px;margin:2px 0;color:#eee}.badge,.mini-badge{position:absolute;top:8px;right:7px;background:#bd8d2e;color:#17120a;border-radius:5px;padding:4px 8px;font-size:10px;font-weight:800;z-index:2}
+.round{width:38px;height:38px;border-radius:50%;background:#17191b;color:#eee;font-size:28px;line-height:1}.builder{max-width:940px;margin:0 auto 28px;border:3px solid #25272a;border-radius:20px;background:linear-gradient(120deg,#141618,#0d0f10);display:grid;grid-template-columns:47% 53%;overflow:hidden;min-height:420px;direction:ltr}.builder-info{padding:34px 42px;direction:rtl}.title-row{display:flex;gap:10px;align-items:center}.title-row h2{font-size:25px;margin:0}.mini-badge{position:static}.builder-info>p{color:#aaa;font-size:13px;line-height:1.8;margin:5px 0 10px}.price-row{display:flex;align-items:center;gap:20px}.price-row strong{font-size:22px;color:#c99837}.price-row span{font-size:10px;color:#aaa}.addons-title{font-size:15px;color:#aaa;margin:18px 0 8px;border-bottom:1px solid #292a2b;padding-bottom:8px}
+.addons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.addon{min-height:80px;border:1px solid #343638;border-radius:8px;background:#121415;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;font-size:10px;transition:.2s}.addon:hover,.addon.active{border-color:#d0a045;box-shadow:0 0 0 1px #d0a04533}.addon img{width:38px;height:30px;object-fit:cover;border-radius:4px;margin-bottom:2px}.addon small{color:#aaa}.addon i{font-style:normal;position:absolute;top:4px;right:4px;width:16px;height:16px;border:1px solid #aaa;border-radius:50%;font-size:14px;line-height:13px}.buy-row{display:grid;grid-template-columns:100px 1fr 55px;gap:14px;align-items:center;margin-top:20px}.qty{height:42px;border:1px solid #876728;border-radius:7px;display:flex;justify-content:space-around;align-items:center}.qty button{background:none;font-size:20px}.add-cart{height:42px;border-radius:6px;background:linear-gradient(180deg,#d2a143,#b4822c);color:#17130b;font-weight:800}.total{color:#cfa044;font-size:20px}.builder-preview{position:relative;background:radial-gradient(circle at 50% 70%,#25282a,#0d0f10 55%);border-right:1px solid #2b2d2f;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.detail-burger{width:100%;max-width:470px;mix-blend-mode:screen;filter:drop-shadow(0 15px 20px #000);margin-bottom:15px}.ingredient-pills{position:absolute;top:25px;left:12%;right:12%;display:flex;justify-content:space-between;z-index:3}.ingredient-pills span{width:54px;height:54px;border:1px solid #383b3c;border-radius:12px;background:#17191a;display:grid;place-items:center;font-size:25px}.ingredient-pills .active{box-shadow:0 0 0 2px #e3b44e,0 0 22px #e3b44e}
+.benefits{max-width:940px;margin:auto;padding:25px 0 45px;display:grid;grid-template-columns:repeat(4,1fr);direction:rtl}.benefits>div{display:flex;justify-content:center;gap:12px;border-left:1px solid #222;align-items:center}.benefits>div:last-child{border:0}.benefits b{font-size:25px;color:#d29c36}.benefits strong,.benefits small{display:block}.benefits strong{font-size:13px;color:#d09a35}.benefits small{font-size:10px;color:#aaa}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:#c69737;color:#15110a;padding:10px 20px;border-radius:7px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes flicker{50%{opacity:.55;transform:scale(1.08)}}@media(max-width:900px){.site-header{height:76px}.site-header nav{display:none}.hero{grid-template-columns:1fr;min-height:auto;padding:0 6%}.hero-copy{padding-top:30px;text-align:center}.hero h1{font-size:70px}.hero-copy p{text-align:center}.hero-buttons{justify-content:center}.stats{justify-content:center}.hero-art{height:510px;min-height:0}.hero-burger-wrap{right:20%;width:60%}.ingredient-lines{width:34%;right:0}.products{grid-template-columns:repeat(5,170px);overflow:hidden}.product-carousel{overflow:hidden}.round{display:none}.builder{grid-template-columns:1fr;max-width:92%}.builder-preview{height:410px;order:-1}.benefits{grid-template-columns:repeat(2,1fr);padding:20px}.benefits>div{margin:10px 0}.addons{grid-template-columns:repeat(4,1fr)}}@media(max-width:600px){.site-header{padding:0 5%}.brand span:last-child{font-size:15px}.header-actions{gap:9px}.header-actions button{font-size:20px}.hero{padding:0 4%}.hero h1{font-size:58px}.hero-art{height:410px}.hero-burger-wrap{right:12%;top:35px;width:70%}.ingredient-lines{display:none}.stats{gap:8px}.stats div{min-width:88px;padding-left:10px}.stats strong{font-size:16px}.stats span{font-size:9px}.menu-strip{padding:10px 4% 25px}.products{grid-template-columns:repeat(5,145px);gap:9px}.product{height:180px}.product img{height:125px}
+.builder{border-radius:14px}
+.builder-info{padding:25px 18px}
+.builder-preview{height:330px}
+.addons{grid-template-columns:repeat(4,1fr);gap:5px}
+.addon{min-height:72px;font-size:8px}
+.buy-row{grid-template-columns:80px 1fr 48px;gap:7px}
+.add-cart{font-size:12px}.total{font-size:17px}
+.benefits{grid-template-columns:1fr 1fr;padding:15px 5px}
+.benefits>div{gap:7px}.benefits strong{font-size:10px}
+.benefits small{font-size:8px}
+.section-title span{width:55px}}
+/* =========================================
+   ADDON FLY TO BURGER
+========================================= */
+
+.addon-fly {
+    position: fixed;
+
+    z-index: 99999;
+
+    pointer-events: none;
+
+    object-fit: contain;
+
+    transform-origin: center center;
+
+    will-change: transform, opacity;
+
+    filter:
+        drop-shadow(0 8px 12px rgba(0, 0, 0, .35))
+        drop-shadow(0 0 12px rgba(255, 190, 50, .35));
+
+    animation:
+        addonFlyToBurger
+        .85s
+        cubic-bezier(.22, .8, .25, 1)
+        forwards;
+}
+
+
+@keyframes addonFlyToBurger {
+
+    /* البداية */
+    0% {
+
+        opacity: 1;
+
+        transform:
+            translate3d(0, 0, 0)
+            scale(1)
+            rotate(0deg);
+    }
+
+
+    /* خروج من مكان الإضافة */
+    18% {
+
+        opacity: 1;
+
+        transform:
+            translate3d(
+                calc(var(--move-x) * .12),
+                calc(var(--move-y) * .12 - 30px),
+                0
+            )
+            scale(1.12)
+            rotate(12deg);
+    }
+
+
+    /* الانحناءة */
+    45% {
+
+        transform:
+            translate3d(
+                calc(var(--move-x) * .42),
+                calc(var(--move-y) * .42 - 55px),
+                0
+            )
+            scale(1)
+            rotate(-15deg);
+    }
+
+
+    /* الاقتراب من البرجر */
+    72% {
+
+        transform:
+            translate3d(
+                calc(var(--move-x) * .75),
+                calc(var(--move-y) * .75 - 15px),
+                0
+            )
+            scale(.72)
+            rotate(12deg);
+    }
+
+
+    /* دخول الإضافة */
+    90% {
+
+        opacity: .9;
+
+        transform:
+            translate3d(
+                calc(var(--move-x) * .95),
+                calc(var(--move-y) * .95),
+                0
+            )
+            scale(.35)
+            rotate(-8deg);
+    }
+
+
+    /* الاختفاء */
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate3d(
+                var(--move-x),
+                var(--move-y),
+                0
+            )
+            scale(.05)
+            rotate(20deg);
+    }
+}
+
+
+/* =========================================
+   BURGER IMPACT
+========================================= */
+
+.detail-burger.burger-impact {
+
+    animation:
+        burgerImpact
+        .45s
+        cubic-bezier(.2, .8, .3, 1);
+}
+
+
+@keyframes burgerImpact {
+
+    0% {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    35% {
+
+        transform: scale(1.055);
+
+        filter:
+            brightness(1.25)
+            drop-shadow(
+                0 0 22px
+                rgba(255, 190, 50, .65)
+            );
+    }
+
+    65% {
+        transform: scale(.985);
+    }
+
+    100% {
+
+        transform: scale(1);
+
+        filter: brightness(1);
+    }
+}
+/* ==========================================
+   BURGER SMOKE
+========================================== */
+
+.hero-burger-wrap {
+    position: relative;
+}
+
+
+/* كل دخان */
+
+.burger-smoke {
+    position: absolute;
+
+    width: 200px;
+    height: 300px;
+
+    pointer-events: none;
+
+    z-index: 5;
+
+    opacity: 0;
+
+    filter: blur(50px);
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(255,255,255,.65) 0%,
+            rgba(220,220,220,.35) 30%,
+            rgba(180,180,180,.12) 55%,
+            transparent 75%
+        );
+
+    border-radius: 50%;
+
+    animation:
+        smokeRise
+        3.8s
+        ease-in-out
+        infinite;
+}
+
+
+/* ==========================================
+   أماكن الدخان بين طبقات البرجر
+========================================== */
+
+.smoke-1 {
+    left: 40%;
+    top: 30%;
+      width: 100px;
+    height: 135px;
+    animation-delay: 1s;
+}
+
+
+.smoke-2 {
+    left: 52%;
+    top: 38%;
+
+    width: 100px;
+    height: 135px;
+
+    animation-delay: 2s;
+}
+
+
+.smoke-3 {
+    left: 34%;
+    top: 47%;
+
+    width: 100px;
+    height: 105px;
+
+    animation-delay: 3s;
+}
+
+
+.smoke-4 {
+    left: 57%;
+    top: 56%;
+
+    width: 200px;
+    height: 100px;
+
+    animation-delay: .6s;
+}
+
+
+.smoke-5 {
+    left: 45%;
+    top: 64%;
+
+    width: 100px;
+    height: 100px;
+
+    animation-delay: 2.7s;
+}
+
+
+/* ==========================================
+   حركة الدخان
+========================================== */
+
+@keyframes smokeRise {
+
+    0% {
+
+        opacity: .20;
+
+        transform:
+            translate3d(0, 25px, 0)
+            scale(.45)
+            rotate(-8deg);
+
+        filter: blur(12px);
+    }
+
+
+    15% {
+
+        opacity: .35;
+
+        transform:
+            translate3d(-8px, 8px, 0)
+            scale(.65)
+            rotate(5deg);
+
+        filter: blur(10px);
+    }
+
+
+    35% {
+
+        opacity: .55;
+
+        transform:
+            translate3d(10px, -15px, 0)
+            scale(.85)
+            rotate(-7deg);
+
+        filter: blur(9px);
+    }
+
+
+    55% {
+
+        opacity: .38;
+
+        transform:
+            translate3d(-14px, -40px, 0)
+            scale(1.05)
+            rotate(8deg);
+
+        filter: blur(12px);
+    }
+
+
+    75% {
+
+        opacity: .18;
+
+        transform:
+            translate3d(12px, -70px, 0)
+            scale(1.25)
+            rotate(-5deg);
+
+        filter: blur(16px);
+    }
+
+
+    100% {
+
+        opacity: 0;
+
+        transform:
+            translate3d(-8px, -105px, 0)
+            scale(1.5)
+            rotate(10deg);
+
+        filter: blur(22px);
+    }
+}
